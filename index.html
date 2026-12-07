@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulseras de Navidad</title>
+<meta name="claude:search" content="Micrositio navideño para vender pulseras tejidas en mostacilla, con catálogo por ancho (delgada, mediana y ancha) y precios en pesos colombianos. La persona filtra, agrega pulseras a una bolsa y envía el pedido por WhatsApp con un mensaje ya escrito. Fondo verde pino, detalles de mostacilla roja y dorada, fotos de producto sobre blanco. Tienda en línea, catálogo de regalos, carrito de compras.">
+<meta name="description" content="Pulseras tejidas a mano en mostacilla para regalar esta Navidad. Escoge, arma tu pedido y escríbenos por WhatsApp. Entregas en Bogotá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, festivo y sobrio; un regalo hecho a mano, no una tienda ruidosa.
+   IDEA: el telar de mostacilla: todo se arma con cuentas en fila, como las pulseras.
+   PICTURE: estrella navideña tejida en cuentas junto a una pulsera real.
+   COLOUR and TYPE: verde pino dominante, blanco nieve, rojo mostacilla de acento, dorado fino; Fraunces + Figtree.
+   LAYOUT: portada verde a todo ancho, catálogo con filtros, bolsa lateral, cómo pedir, pie con contacto. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf7,#0d1512);--ink:light-dark(#14241d,#eef2ee);--soft:light-dark(#55665d,#a9b8b0);
+ --pine:#0f3d2e;--pine2:#0a2c21;--red:#d3262f;--gold:#d9a93a;--card:light-dark(#ffffff,#15201b);--line:light-dark(#e4e6e1,#24332c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--pine2);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:700;margin-right:auto;color:#fff;text-decoration:none}
+.bagbtn{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:600}
+.bagbtn b{background:#fff;color:var(--red);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 20%,#17573f 0%,var(--pine) 45%,var(--pine2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{font-size:17px;max-width:34em;color:#d8e6de;margin:18px 0 26px}
+.prices{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.prices li{border:1px solid #ffffff40;border-radius:14px;padding:10px 14px;background:#ffffff10}
+.prices span{display:block;font-size:13px;color:#cfe0d6}.prices strong{font-size:20px;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--pine2);font-weight:700;border-radius:999px;padding:0 24px;min-height:50px;text-decoration:none;border:0}
+.cta.alt{background:transparent;color:#fff;border:1px solid #ffffff70;margin-left:8px}
+.stage{position:relative;aspect-ratio:1/1;max-height:520px;width:100%}
+.stage svg{position:absolute;top:0;right:0;width:50%;height:50%;filter:drop-shadow(0 8px 14px #0006)}
+.stage .photo{position:absolute;left:0;right:20%;bottom:2%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #0007;border:6px solid #fff;background:#fff;transform:rotate(-3deg)}
+.stage .photo img{display:block;width:100%;height:auto}
+.beads{height:22px;background:radial-gradient(circle at 50% 50%,var(--c1,var(--red)) 0 6px,transparent 6.5px) 0 50%/18px 18px repeat-x,radial-gradient(circle at 50% 50%,var(--gold) 0 3px,transparent 3.5px) 9px 50%/18px 18px repeat-x;background-color:var(--pine2)}
+/* catalog */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.head h2{font-size:clamp(30px,4vw,44px)}
+.head p{margin:8px 0 0;color:var(--soft);max-width:40em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0f3d2e1f}
+.card .ph{all:unset;cursor:zoom-in;display:block;background:#f6f6f4;aspect-ratio:4/3}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:19px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:14px}
+.price{font-weight:700;color:var(--ink);font-size:17px;white-space:nowrap}
+.add{margin-top:10px;min-height:44px;border-radius:12px;border:1.5px solid var(--pine);background:transparent;color:var(--ink);font-weight:700}
+.add:hover{background:var(--pine);color:#fff}
+.add.in{background:var(--pine);color:#fff}
+:root[data-theme=dark] .add,:root:not([data-theme=light]) .add{border-color:light-dark(var(--pine),#5fa585)}
+/* how */
+.how{background:light-dark(#f1efe8,#111c17)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:22px}
+.step{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.step .dot{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff4}
+.step:nth-child(2) .dot{background:var(--gold);color:#3b2a00}.step:nth-child(3) .dot{background:var(--pine)}
+.step h3{font-size:20px;margin-bottom:6px}.step p{margin:0;color:var(--soft)}
+footer{background:var(--pine2);color:#d8e6de}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+/* drawer */
+.scrim{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-20px 0 40px #0003}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--pine2);color:#fff}
+.dh h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:22px}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item img{width:72px;height:54px;object-fit:cover;border-radius:8px;background:#fff}
+.item h4{margin:0;font-size:15px}.item small{color:var(--soft)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.qty span{min-width:20px;text-align:center;font-weight:600}
+.empty{color:var(--soft);text-align:center;padding:30px 10px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:14px 0}
+form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pay{display:flex;gap:8px}.pay label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
+.pay input{width:auto}
+.pay label:has(input:checked){border-color:var(--pine);box-shadow:0 0 0 2px var(--pine) inset}
+.df{padding:14px 20px 18px;border-top:1px solid var(--line)}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0;text-align:center}
+.err{color:var(--red);font-size:14px;margin:6px 0 0;min-height:1em}
+/* lightbox */
+.lb{position:fixed;inset:0;background:#081a13ee;z-index:50;display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb figure{margin:0;max-width:min(1000px,100%);color:#fff;text-align:center}
+.lb img{width:100%;height:auto;border-radius:14px;background:#fff;max-height:75vh;object-fit:contain}
+.lb figcaption{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.lb .x{position:absolute;top:16px;right:16px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:24px}
+.lb .prev{left:12px}.lb .next{right:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--pine2);color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:440px;margin:0 auto}.cta.alt{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#inicio" data-brand>Pulsando</a>
+ <button class="bagbtn" id="openBag" aria-label="Abrir bolsa de pedido">Mi pedido <b id="count">0</b></button>
+</div></header>
+
+<section class="hero band" id="inicio"><div class="wrap">
+ <div>
+  <h1>Pulseras tejidas en mostacilla para regalar esta Navidad</h1>
+  <p>Cada pulsera está tejida a mano, cuenta por cuenta. Escoge las que te gusten, arma tu pedido y nos lo envías por WhatsApp. Te las entregamos en Bogotá antes de Navidad.</p>
+  <ul class="prices">
+   <li><span>Delgada, desde</span><strong>$35.000</strong></li>
+   <li><span>Mediana, desde</span><strong>$55.000</strong></li>
+   <li><span>Ancha</span><strong>$90.000</strong></li>
+  </ul>
+  <a class="cta" href="#catalogo">Ver pulseras</a><a class="cta alt" href="#como">Cómo pedir</a>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <svg viewBox="0 0 400 400" id="star"></svg>
+  <div class="photo"><img src="img/lg/3975.jpg" alt=""></div>
+ </div>
+</div></section>
+<div class="beads" aria-hidden="true"></div>
+
+<section class="band" id="catalogo"><div class="wrap">
+ <div class="head">
+  <div><h2>Escoge tus pulseras</h2><p>Toca una foto para verla en grande. Puedes agregar varias al mismo pedido.</p></div>
+  <div class="tabs" role="group" aria-label="Filtrar por ancho">
+   <button data-f="todas" aria-pressed="true">Todas</button>
+   <button data-f="delgada" aria-pressed="false">Delgadas</button>
+   <button data-f="mediana" aria-pressed="false">Medianas</button>
+   <button data-f="ancha" aria-pressed="false">Anchas</button>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band how" id="como"><div class="wrap">
+ <h2 style="font-size:clamp(30px,4vw,44px)">Cómo pedir</h2>
+ <div class="steps">
+  <div class="step"><div class="dot">1</div><h3>Escoge</h3><p>Agrega a tu pedido las pulseras que quieras regalar (o regalarte).</p></div>
+  <div class="step"><div class="dot">2</div><h3>Escríbenos</h3><p>Pon tu nombre y barrio, y envía el pedido por WhatsApp. El mensaje se arma solo.</p></div>
+  <div class="step"><div class="dot">3</div><h3>Paga y recibe</h3><p>Pagas por Nequi o Bre-B y te entregamos en Bogotá antes de Navidad. Los detalles de la entrega los acordamos por WhatsApp.</p></div>
+ </div>
+</div></section>
+
+<div class="beads" aria-hidden="true" style="--c1:var(--gold)"></div>
+<footer class="band"><div class="wrap">
+ <div><strong data-brand style="font-family:Fraunces,serif;font-size:22px;color:#fff">Pulsando</strong><br>Pulseras tejidas a mano · Entregas solo en Bogotá</div>
+ <div>WhatsApp: <a id="waText" href="#">+57 300 560 7872</a><br>Pagos: Nequi y Bre-B</div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true">
+ <div class="dh"><h2>Tu pedido</h2><button class="x" id="closeBag" aria-label="Cerrar">×</button></div>
+ <div class="db">
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total">$0</span></div>
+  <form id="form" novalidate>
+   <label for="fName">Tu nombre</label><input id="fName" autocomplete="name" placeholder="Ej. Laura">
+   <label for="fZone">Barrio o localidad en Bogotá</label><input id="fZone" placeholder="Ej. Chapinero">
+   <label>¿Cómo vas a pagar?</label>
+   <div class="pay"><label><input type="radio" name="pay" value="Nequi" checked> Nequi</label><label><input type="radio" name="pay" value="Bre-B"> Bre-B</label></div>
+   <label for="fNote">Nota (opcional)</label><textarea id="fNote" rows="2" placeholder="Ej. ¿la pueden entregar el 20?"></textarea>
+   <p class="err" id="err"></p>
+  </form>
+ </div>
+ <div class="df">
+  <a class="wa" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+  <p class="note">Se abre WhatsApp con tu pedido escrito. Solo falta darle enviar.</p>
+ </div>
+</aside>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+ <button class="x" id="lbX" aria-label="Cerrar">×</button>
+ <button class="nav prev" id="lbP" aria-label="Anterior">‹</button>
+ <figure><img id="lbImg" alt=""><figcaption><strong id="lbCap"></strong><button class="add" id="lbAdd" style="margin:0;padding:0 18px;color:#fff;border-color:#fff">Agregar</button></figcaption></figure>
+ <button class="nav next" id="lbN" aria-label="Siguiente">›</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ===== Datos fáciles de cambiar ===== */
+const CONFIG = {
+  marca: "Pulsando",            // nombre de la marca
+  whatsapp: "573005607872",       // número con indicativo, sin + ni espacios
+  precios: { delgada: 45000, mediana: 55000, ancha: 90000 },
+  especiales: { "3940": 35000, "3946": 35000, "3969": 70000, "3970": 70000, "3971": 70000 } // precio propio por referencia
+};
+const P = [
+ ["3940","Mariposa celeste","delgada"],["3943","Rayos verdes","delgada"],["3945","Rombos cobre","delgada"],
+ ["3946","Mariposa blanca","delgada"],["3948","Arcoíris","delgada"],["3949","Rombos de fuego","delgada"],
+ ["3950","Mosaico","delgada"],["3951","Ojos de tigre blanco","delgada"],["3952","Tejido turquesa","delgada"],
+ ["3953","Rombos azules","delgada"],["3954","Zigzag dorado","delgada"],["3955","Picos de colores","delgada"],
+ ["3956","Pinos verdes","delgada"],["3957","Ojos de tigre naranja","delgada"],["3958","Tigre al atardecer","delgada"],
+ ["3960","Ojos de tigre azul","delgada"],
+ ["3961","Mariposa monarca","mediana"],["3962","Águila","mediana"],["3963","Estrella y colibrí","mediana"],
+ ["3964","Colibrí en verde","mediana"],["3965","Colibrí en rojo","mediana"],["3966","Colibrí de noche","mediana"],
+ ["3967","Tucán","mediana"],["3969","Colibrí dorado","mediana"],["3970","Colibrí rosado","mediana"],
+ ["3971","Colibrí blanco","mediana"],
+ ["3973","Laberinto verde","ancha"],["3975","Rombo arcoíris","ancha"]
+].map(([id,name,size])=>({id,name,size,price:CONFIG.especiales[id]||CONFIG.precios[size]}));
+const LBL={delgada:"Delgada",mediana:"Mediana",ancha:"Ancha"};
+const $=s=>document.querySelector(s);
+const fmt=n=>"$"+n.toLocaleString("es-CO").replace(/,/g,".");
+document.querySelectorAll("[data-brand]").forEach(e=>e.textContent=CONFIG.marca);
+document.title=CONFIG.marca+" · Pulseras de Navidad";
+$("#waText").href="https://wa.me/"+CONFIG.whatsapp;
+
+/* estrella tejida en cuentas */
+{const R=["#d3262f","#d9a93a","#ffffff"];let g="";const N=15,c=7,s=400/N;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=Math.abs(x-c),dy=Math.abs(y-c);
+  const star=(dx+dy<=7)||(Math.max(dx,dy)<=4);
+  if(!star)continue;const col=(dx+dy<=1)?R[2]:((dx+dy===3||Math.max(dx,dy)===4&&dx+dy<=7&&false)?R[1]:R[0]);
+  g+=`<circle cx="${(x+.5)*s}" cy="${(y+.5)*s}" r="${s*0.4}" fill="${col}"/><circle cx="${(x+.38)*s}" cy="${(y+.38)*s}" r="${s*0.12}" fill="#fff" opacity=".45"/>`;}
+ $("#star").innerHTML=g;}
+
+let cart={};try{cart=JSON.parse(localStorage.getItem("pulseras-cart")||"{}")}catch(e){}
+for(const k in cart)if(!P.find(p=>p.id===k))delete cart[k];
+const save=()=>{try{localStorage.setItem("pulseras-cart",JSON.stringify(cart))}catch(e){}};
+let filter="todas",shown=P,lbI=0;
+
+function renderGrid(){
+ shown=filter==="todas"?P:P.filter(p=>p.size===filter);
+ $("#grid").innerHTML=shown.map((p,i)=>`<article class="card">
+  <button class="ph" data-i="${i}" aria-label="Ver ${p.name} en grande"><img loading="lazy" src="img/sm/${p.id}.jpg" alt="Pulsera ${p.name}, ${LBL[p.size].toLowerCase()}"></button>
+  <div class="bd"><h3>${p.name}</h3><div class="meta"><span>${LBL[p.size]} · Ref. ${p.id}</span><span class="price">${fmt(p.price)}</span></div>
+  <button class="add${cart[p.id]?" in":""}" data-id="${p.id}">${cart[p.id]?"En tu pedido ("+cart[p.id]+") · sumar otra":"Agregar al pedido"}</button></div></article>`).join("");
+}
+function renderCart(){
+ const ids=Object.keys(cart);const n=ids.reduce((a,k)=>a+cart[k],0);
+ $("#count").textContent=n;
+ const tot=ids.reduce((a,k)=>a+cart[k]*P.find(p=>p.id===k).price,0);
+ $("#total").textContent=fmt(tot);
+ $("#items").innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return `<div class="item"><img src="img/sm/${p.id}.jpg" alt=""><div><h4>${p.name}</h4><small>${LBL[p.size]} · ${fmt(p.price)}</small></div>
+  <div class="qty"><button data-q="-1" data-id="${k}" aria-label="Quitar una">−</button><span>${cart[k]}</span><button data-q="1" data-id="${k}" aria-label="Agregar una">+</button></div></div>`}).join("")
+  :`<p class="empty">Tu pedido está vacío. Agrega pulseras desde el catálogo.</p>`;
+ $("#send").setAttribute("aria-disabled",ids.length?"false":"true");
+ updateLink();
+}
+function message(){
+ const ids=Object.keys(cart);
+ const lines=ids.map(k=>{const p=P.find(x=>x.id===k);return `• ${p.name} (${LBL[p.size]}, ref. ${p.id}) x${cart[k]}: ${fmt(p.price*cart[k])}`});
+ const tot=ids.reduce((a,k)=>a+cart[k]*P.find(p=>p.id===k).price,0);
+ const pay=document.querySelector("input[name=pay]:checked").value;
+ let m=`Hola ${CONFIG.marca}, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${fmt(tot)}\n\nNombre: ${$("#fName").value.trim()}\nBarrio/localidad: ${$("#fZone").value.trim()}\nPago: ${pay}`;
+ const note=$("#fNote").value.trim();if(note)m+=`\nNota: ${note}`;
+ return m;
+}
+function updateLink(){$("#send").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(message());}
+function add(id){cart[id]=(cart[id]||0)+1;save();renderGrid();renderCart();toast("Agregada a tu pedido");}
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1600);}
+function openBag(v){document.body.classList.toggle("open",v);$("#drawer").setAttribute("aria-hidden",v?"false":"true");if(v)$("#closeBag").focus();}
+function showLb(i){lbI=(i+shown.length)%shown.length;const p=shown[lbI];$("#lbImg").src=`img/lg/${p.id}.jpg`;$("#lbImg").alt="Pulsera "+p.name;
+ $("#lbCap").textContent=`${p.name} · ${LBL[p.size]} · ${fmt(p.price)}`;$("#lb").classList.add("on");$("#lbX").focus();}
+const closeLb=()=>$("#lb").classList.remove("on");
+
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+ filter=b.dataset.f;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid();}));
+$("#grid").addEventListener("click",e=>{const a=e.target.closest(".add");if(a)return add(a.dataset.id);
+ const ph=e.target.closest(".ph");if(ph)showLb(+ph.dataset.i);});
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.id;
+ cart[k]+= +b.dataset.q;if(cart[k]<=0)delete cart[k];save();renderGrid();renderCart();});
+$("#openBag").addEventListener("click",()=>openBag(true));
+$("#closeBag").addEventListener("click",()=>openBag(false));
+$("#scrim").addEventListener("click",()=>openBag(false));
+$("#form").addEventListener("input",updateLink);
+$("#form").addEventListener("submit",e=>e.preventDefault());
+$("#send").addEventListener("click",e=>{
+ if(!Object.keys(cart).length){e.preventDefault();return;}
+ if(!$("#fName").value.trim()||!$("#fZone").value.trim()){e.preventDefault();$("#err").textContent="Escribe tu nombre y tu barrio para enviar el pedido.";return;}
+ $("#err").textContent="";updateLink();});
+$("#lbX").addEventListener("click",closeLb);
+$("#lbP").addEventListener("click",()=>showLb(lbI-1));
+$("#lbN").addEventListener("click",()=>showLb(lbI+1));
+$("#lbAdd").addEventListener("click",()=>add(shown[lbI].id));
+$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb();});
+document.addEventListener("keydown",e=>{
+ if($("#lb").classList.contains("on")){if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")showLb(lbI-1);if(e.key==="ArrowRight")showLb(lbI+1);}
+ else if(e.key==="Escape")openBag(false);});
+renderGrid();renderCart();
+}
+</script>
+</body>
+</html>
