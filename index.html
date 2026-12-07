@@ -89,7 +89,9 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .item h4{margin:0;font-size:15px}.item small{color:var(--soft)}
 .qty{display:flex;align-items:center;gap:4px}
 .qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
-.qty span{min-width:20px;text-align:center;font-weight:600}
+.qty .rm{width:auto;height:36px;padding:0 12px;border-radius:999px;font-size:14px}
+.uniq{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.card .ph{position:relative}
 .empty{color:var(--soft);text-align:center;padding:30px 10px}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:14px 0}
 form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
@@ -126,7 +128,7 @@ form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padd
 <section class="hero band" id="inicio"><div class="wrap">
  <div>
   <h1>Pulseras tejidas en mostacilla para regalar esta Navidad</h1>
-  <p>Cada pulsera está tejida a mano, cuenta por cuenta. Escoge las que te gusten, arma tu pedido y nos lo envías por WhatsApp. Te las entregamos en Bogotá antes de Navidad.</p>
+  <p>Diseños únicos, tejidos a mano cuenta por cuenta: hay una sola pulsera de cada modelo. Escoge las que te gusten, arma tu pedido y nos lo envías por WhatsApp. Te las entregamos en Bogotá antes de Navidad.</p>
   <ul class="prices">
    <li><span>Delgada, desde</span><strong>$35.000</strong></li>
    <li><span>Mediana, desde</span><strong>$55.000</strong></li>
@@ -143,7 +145,7 @@ form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padd
 
 <section class="band" id="catalogo"><div class="wrap">
  <div class="head">
-  <div><h2>Escoge tus pulseras</h2><p>Toca una foto para verla en grande. Puedes agregar varias al mismo pedido.</p></div>
+  <div><h2>Escoge tus pulseras</h2><p>Cada diseño es único y hay una sola de cada uno, así que cuando se vende, no vuelve. Toca una foto para verla en grande.</p></div>
   <div class="tabs" role="group" aria-label="Filtrar por ancho">
    <button data-f="todas" aria-pressed="true">Todas</button>
    <button data-f="delgada" aria-pressed="false">Delgadas</button>
@@ -165,7 +167,7 @@ form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padd
 
 <div class="beads" aria-hidden="true" style="--c1:var(--gold)"></div>
 <footer class="band"><div class="wrap">
- <div><strong data-brand style="font-family:Fraunces,serif;font-size:22px;color:#fff">Pulsando</strong><br>Pulseras tejidas a mano · Entregas solo en Bogotá</div>
+ <div><strong data-brand style="font-family:Fraunces,serif;font-size:22px;color:#fff">Pulsando</strong><br>Diseños únicos tejidos a mano · Entregas solo en Bogotá</div>
  <div>WhatsApp: <a id="waText" href="#">+57 300 560 7872</a><br>Pagos: Nequi y Bre-B</div>
 </div></footer>
 
@@ -236,16 +238,16 @@ $("#waText").href="https://wa.me/"+CONFIG.whatsapp;
  $("#star").innerHTML=g;}
 
 let cart={};try{cart=JSON.parse(localStorage.getItem("pulseras-cart")||"{}")}catch(e){}
-for(const k in cart)if(!P.find(p=>p.id===k))delete cart[k];
+for(const k in cart){if(!P.find(p=>p.id===k))delete cart[k];else cart[k]=1;}
 const save=()=>{try{localStorage.setItem("pulseras-cart",JSON.stringify(cart))}catch(e){}};
 let filter="todas",shown=P,lbI=0;
 
 function renderGrid(){
  shown=filter==="todas"?P:P.filter(p=>p.size===filter);
  $("#grid").innerHTML=shown.map((p,i)=>`<article class="card">
-  <button class="ph" data-i="${i}" aria-label="Ver ${p.name} en grande"><img loading="lazy" src="img/sm/${p.id}.jpg" alt="Pulsera ${p.name}, ${LBL[p.size].toLowerCase()}"></button>
+  <button class="ph" data-i="${i}" aria-label="Ver ${p.name} en grande"><span class="uniq">Diseño único</span><img loading="lazy" src="img/sm/${p.id}.jpg" alt="Pulsera ${p.name}, ${LBL[p.size].toLowerCase()}"></button>
   <div class="bd"><h3>${p.name}</h3><div class="meta"><span>${LBL[p.size]} · Ref. ${p.id}</span><span class="price">${fmt(p.price)}</span></div>
-  <button class="add${cart[p.id]?" in":""}" data-id="${p.id}">${cart[p.id]?"En tu pedido ("+cart[p.id]+") · sumar otra":"Agregar al pedido"}</button></div></article>`).join("");
+  <button class="add${cart[p.id]?" in":""}" data-id="${p.id}">${cart[p.id]?"✓ En tu pedido · quitar":"Agregar al pedido"}</button></div></article>`).join("");
 }
 function renderCart(){
  const ids=Object.keys(cart);const n=ids.reduce((a,k)=>a+cart[k],0);
@@ -253,14 +255,14 @@ function renderCart(){
  const tot=ids.reduce((a,k)=>a+cart[k]*P.find(p=>p.id===k).price,0);
  $("#total").textContent=fmt(tot);
  $("#items").innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return `<div class="item"><img src="img/sm/${p.id}.jpg" alt=""><div><h4>${p.name}</h4><small>${LBL[p.size]} · ${fmt(p.price)}</small></div>
-  <div class="qty"><button data-q="-1" data-id="${k}" aria-label="Quitar una">−</button><span>${cart[k]}</span><button data-q="1" data-id="${k}" aria-label="Agregar una">+</button></div></div>`}).join("")
+  <div class="qty"><button class="rm" data-q="-1" data-id="${k}" aria-label="Quitar ${p.name}">Quitar</button></div></div>`}).join("")
   :`<p class="empty">Tu pedido está vacío. Agrega pulseras desde el catálogo.</p>`;
  $("#send").setAttribute("aria-disabled",ids.length?"false":"true");
  updateLink();
 }
 function message(){
  const ids=Object.keys(cart);
- const lines=ids.map(k=>{const p=P.find(x=>x.id===k);return `• ${p.name} (${LBL[p.size]}, ref. ${p.id}) x${cart[k]}: ${fmt(p.price*cart[k])}`});
+ const lines=ids.map(k=>{const p=P.find(x=>x.id===k);return `• ${p.name} (${LBL[p.size]}, ref. ${p.id}): ${fmt(p.price*cart[k])}`});
  const tot=ids.reduce((a,k)=>a+cart[k]*P.find(p=>p.id===k).price,0);
  const pay=document.querySelector("input[name=pay]:checked").value;
  let m=`Hola ${CONFIG.marca}, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${fmt(tot)}\n\nNombre: ${$("#fName").value.trim()}\nBarrio/localidad: ${$("#fZone").value.trim()}\nPago: ${pay}`;
@@ -268,7 +270,7 @@ function message(){
  return m;
 }
 function updateLink(){$("#send").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(message());}
-function add(id){cart[id]=(cart[id]||0)+1;save();renderGrid();renderCart();toast("Agregada a tu pedido");}
+function add(id,keep){if(cart[id]){if(keep)return toast("Ya está en tu pedido");delete cart[id];save();renderGrid();renderCart();return toast("Quitada de tu pedido");}cart[id]=1;save();renderGrid();renderCart();toast("Agregada a tu pedido");}
 let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1600);}
 function openBag(v){document.body.classList.toggle("open",v);$("#drawer").setAttribute("aria-hidden",v?"false":"true");if(v)$("#closeBag").focus();}
 function showLb(i){lbI=(i+shown.length)%shown.length;const p=shown[lbI];$("#lbImg").src=`img/lg/${p.id}.jpg`;$("#lbImg").alt="Pulsera "+p.name;
@@ -293,7 +295,7 @@ $("#send").addEventListener("click",e=>{
 $("#lbX").addEventListener("click",closeLb);
 $("#lbP").addEventListener("click",()=>showLb(lbI-1));
 $("#lbN").addEventListener("click",()=>showLb(lbI+1));
-$("#lbAdd").addEventListener("click",()=>add(shown[lbI].id));
+$("#lbAdd").addEventListener("click",()=>add(shown[lbI].id,true));
 $("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb();});
 document.addEventListener("keydown",e=>{
  if($("#lb").classList.contains("on")){if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")showLb(lbI-1);if(e.key==="ArrowRight")showLb(lbI+1);}
